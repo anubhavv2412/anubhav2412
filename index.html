@@ -282,7 +282,7 @@ body::before{
 }
 
 /* Photos in a paper frame (hero + contact) */
-.polaroid{--rot:2deg;position:relative;margin:0;padding:clamp(6px,.75vw,10px) clamp(6px,.75vw,10px) 0;background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:0 34px 60px -26px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.2);transform:rotate(var(--rot));transition:transform .5s var(--ease-out)}
+.polaroid{--rot:2deg;position:relative;margin:0;padding:clamp(6px,.75vw,10px);background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:0 34px 60px -26px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.2);transform:rotate(var(--rot));transition:transform .5s var(--ease-out)}
 .polaroid img{display:block;width:100%;height:auto;border-radius:3px;background:#1d1c1a}
 .polaroid__cap{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.75em .2em .85em;font-family:var(--f-mono);font-size:clamp(.6rem,.5rem + .3vw,.76rem);letter-spacing:.07em;text-transform:uppercase;line-height:1.2;color:var(--paper-ink-2)}
 .polaroid:hover{transform:rotate(calc(var(--rot) * .35)) translateY(-4px)}
@@ -693,13 +693,11 @@ const DATA = {
   photos: {
     hero: {
       src: "assets/anubhav-blazer.jpg", width: 720, height: 900,
-      alt: "Anubhav Agarwal in a navy blazer and white shirt, with a slight smile",
-      caption: "Blazer mode: on"
+      alt: "Anubhav Agarwal in a navy blazer and white shirt, with a slight smile"
     },
     contact: {
       src: "assets/anubhav-offduty.jpg", width: 720, height: 960,
-      alt: "Anubhav Agarwal in a cream polo, hands in pockets, in front of an old stone church",
-      caption: "Blazer mode: off"
+      alt: "Anubhav Agarwal in a cream polo, hands in pockets, in front of an old stone church"
     }
   },
 
@@ -1093,7 +1091,6 @@ const DATA = {
   const polaroid = (ph, cls, state, eager) => `
     <figure class="polaroid ${cls}">
       <img src="${esc(ph.src)}" width="${Number(ph.width) || ""}" height="${Number(ph.height) || ""}" alt="${esc(ph.alt)}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
-      <figcaption class="polaroid__cap"><span>${esc(ph.caption)}</span><span class="switch switch--${state}" aria-hidden="true"></span></figcaption>
     </figure>`;
   const extLink = (href, label, cls) => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${ICON.upRight}<span class="sr-only"> ${esc(DATA.ui.newTab)}</span></a>`;
 
